@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>Workpath — Job search, with your experience in view</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Workpath home"><span class="brand-mark">W</span><span>workpath</span></a>
+      <div class="topbar-right"><span class="privacy-pill"><span class="privacy-dot"></span> Your profile stays in this browser</span><button class="icon-button" id="clearData" title="Clear local data" aria-label="Clear local data">↻</button></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy"><p class="eyebrow">A clearer way to find your next role</p><h1>Good work should<br /><em>find its match.</em></h1><p class="hero-intro">Compare a role with your real experience, spot gaps early, and keep every application organized.</p><div class="hero-meta"><span>✦ Resume-aware matching</span><span>↗ Employer application links</span><span>◎ Your call on every application</span></div></div>
+        <div class="hero-card"><span class="card-overline">YOUR SEARCH, AT A GLANCE</span><div class="hero-stat"><strong id="savedCount">0</strong><span>roles saved</span></div><div class="hero-divider"></div><div class="mini-status"><span class="status-indicator"></span><span id="profileStatus">Add your resume to begin</span></div><div class="hero-art" aria-hidden="true"><span class="art-circle circle-one"></span><span class="art-circle circle-two"></span><span class="art-star">✳</span></div></div>
+      </section>
+
+      <nav class="steps" aria-label="Workflow"><a href="#profile" class="step active"><span>01</span> Profile</a><span class="step-line"></span><a href="#search" class="step"><span>02</span> Find roles</a><span class="step-line"></span><a href="#saved" class="step"><span>03</span> Track</a></nav>
+
+      <section class="section-grid" id="profile">
+        <div class="section-heading"><div><p class="eyebrow">STEP 01 · YOUR BASELINE</p><h2>Start with your experience.</h2><p class="section-sub">Upload a resume to compare it against a job description. You choose when to send it for AI analysis.</p></div><span class="section-index">01 / 03</span></div>
+        <div class="panel profile-panel">
+          <div class="upload-zone" id="dropZone"><div class="upload-icon">↑</div><div><strong>Drop your resume here</strong><p>PDF up to 15 MB. It is sent to Gemini only when you analyze a role.</p></div><label class="button button-secondary" for="resumeFile">Choose PDF</label><input id="resumeFile" type="file" accept="application/pdf,.pdf" hidden /></div>
+          <div class="resume-line hidden" id="resumeLine"><span class="file-icon">PDF</span><div class="resume-info"><strong id="resumeName">Resume.pdf</strong><span id="resumeSize"></span></div><button class="text-button" id="removeResume">Remove</button></div>
+          <div class="profile-foot"><span class="shield">◇</span><span>No passwords are collected. This first version stores the resume in memory only and does not send it until you click Analyze.</span></div>
+        </div>
+      </section>
+
+      <section class="section-grid" id="search">
+        <div class="section-heading"><div><p class="eyebrow">STEP 02 · FIND THE RIGHT OPENING</p><h2>Search where employers post.</h2><p class="section-sub">Searches open on the job site. Listings are checked there, and applications go to the employer.</p></div><span class="section-index">02 / 03</span></div>
+        <div class="panel search-panel">
+          <div class="search-fields"><label class="field"><span>Role or skills</span><input id="query" value="Java Full Stack Developer Spring Boot Angular" /></label><label class="field location-field"><span>Location</span><input id="location" value="Hyderabad" /></label><button class="button button-primary" id="searchJobs">Search roles <span>↗</span></button></div>
+          <div class="search-sites"><span>SEARCH ON</span><button class="site-button" data-site="linkedin">LinkedIn</button><button class="site-button" data-site="indeed">Indeed</button><button class="site-button" data-site="google">Google Jobs</button><button class="site-button" data-site="naukri">Naukri</button></div>
+          <div class="divider-label"><span>OR ANALYZE A ROLE YOU FOUND</span></div>
+          <div class="analyze-form"><label class="field"><span>Job title</span><input id="jobTitle" placeholder="e.g. Java Full Stack Engineer" /></label><label class="field"><span>Employer application URL</span><input id="jobUrl" type="url" placeholder="https://careers.company.com/..." /></label><label class="field full-field"><span>Paste the job description</span><textarea id="jobDescription" rows="5" placeholder="Paste the role requirements and responsibilities here..."></textarea></label><div class="analyze-actions"><p>Gemini will compare the posting with your resume and show matches, gaps, and questions to verify. It won’t invent experience or submit an application.</p><button class="button button-dark" id="analyzeJob">Analyze match <span>✳</span></button></div></div>
+          <div class="error-box hidden" id="errorBox" role="alert"></div>
+        </div>
+      </section>
+
+      <section class="section-grid hidden" id="resultSection">
+        <div class="section-heading"><div><p class="eyebrow">YOUR MATCH REPORT</p><h2 id="resultTitle">Role match</h2><p class="section-sub" id="resultEmployer"></p></div><span class="section-index">REVIEW</span></div>
+        <div class="panel result-panel"><div class="score-card"><span class="score-label">MATCH SCORE</span><strong id="matchScore">—</strong><span class="score-caption">based on the information provided</span></div><div class="result-details"><p id="matchSummary"></p><div class="result-columns"><div><h3>Strong overlap</h3><ul id="strengths"></ul></div><div><h3>Gaps to check</h3><ul id="gaps"></ul></div></div><div class="truth-note" id="truthNote"></div><details class="cover-details"><summary>Draft a short cover note</summary><p id="coverNote"></p></details><div class="result-actions"><button class="button button-primary" id="saveRole">Save this role</button><a class="button button-secondary hidden" id="openEmployer" target="_blank" rel="noopener noreferrer">Open employer posting ↗</a></div></div></div>
+      </section>
+
+      <section class="section-grid" id="saved">
+        <div class="section-heading"><div><p class="eyebrow">STEP 03 · KEEP YOUR MOMENTUM</p><h2>Your saved roles.</h2><p class="section-sub">Keep links and match notes together. Update each status as you move forward.</p></div><span class="section-index">03 / 03</span></div>
+        <div class="saved-list" id="savedList"><div class="empty-state"><span class="empty-mark">✳</span><strong>Your shortlist starts here.</strong><p>Analyze a role and save it to keep the details in one place.</p></div></div>
+      </section>
+      <footer><span>workpath</span><span>Built around honest applications and your control of your data.</span></footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
