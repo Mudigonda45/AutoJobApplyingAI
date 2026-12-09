@@ -14,6 +14,7 @@ const resumeDir=path.join(dataDir,'applications');
 const model=process.env.GEMINI_MODEL||'gemini-3.8-flash';
 const minMatchScore=Math.max(0,Math.min(100,Number(process.env.MIN_MATCH_SCORE||70)));
 const domains=(process.env.AUTO_APPLY_DOMAINS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+const trustedOrigins=new Set([`http://127.0.0.1:${port}`,`http://localhost:${port}`,'https://mudigonda45.github.io']);
 const bannedDomains=['linkedin.com','indeed.com'];
 let context=null;
 let activePage=null;
@@ -23,9 +24,10 @@ let lastPreparation={host:'',score:0,blocked:true,answers:[],tailoredResume:''};
 const submittedUrls=new Set();
 
 app.disable('x-powered-by');
+app.use((req,res,next)=>{const origin=req.get('origin');if(origin&&trustedOrigins.has(origin)){res.set('Access-Control-Allow-Origin',origin);res.set('Vary','Origin');res.set('Access-Control-Allow-Methods','GET,POST,OPTIONS');res.set('Access-Control-Allow-Headers','Content-Type');res.set('Access-Control-Max-Age','600');}else if(origin&&req.path.startsWith('/api/'))return json(res,{error:'This origin is not allowed to use the local agent.'},403);if(req.method==='OPTIONS')return origin&&trustedOrigins.has(origin)?res.sendStatus(204):res.sendStatus(403);next();});
 app.use(express.json({limit:'22mb'}));
 app.use(express.static(path.resolve('public')));
-app.use('/api/local',(req,res,next)=>{const origin=req.get('origin');if(origin&&origin!==`http://127.0.0.1:${port}`&&origin!==`http://localhost:${port}`)return json(res,{error:'Local agent requests must come from this app.'},403);next();});
+app.use('/api/local',(req,res,next)=>{const origin=req.get('origin');if(origin&&!trustedOrigins.has(origin))return json(res,{error:'Local agent requests must come from this app.'},403);next();});
 
 function json(res,data,status=200){res.status(status).set('Cache-Control','no-store').json(data);}
 function isPrivateHostname(input){const host=String(input||'').replace(/^\[|\]$/g,'').toLowerCase();if(host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local'))return true;if(isIP(host)===4)return /^127\./.test(host)||/^10\./.test(host)||/^192\.168\./.test(host)||/^169\.254\./.test(host)||/^172\.(1[6-9]|2\d|3[01])\./.test(host);if(isIP(host)===6)return host==='::1'||host.startsWith('fc')||host.startsWith('fd')||host.startsWith('fe80:');return false;}
