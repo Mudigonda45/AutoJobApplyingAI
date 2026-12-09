@@ -1,4 +1,5 @@
 const STORE_KEY = 'workpath.v1';
+const LOCAL_AGENT_BASE = location.hostname === 'mudigonda45.github.io' ? 'http://127.0.0.1:4173' : '';
 const state = { resume: null, lastMatch: null, jobs: [] };
 const localApplication = { fields: [], answers: [], prepared: null, autoSubmitEnabled: false, autoSubmitAvailable: false };
 const $ = (id) => document.getElementById(id);
@@ -47,7 +48,7 @@ async function analyze() {
   const button=$('analyzeJob'); button.disabled=true; button.textContent='Analyzing…';
   try {
     const resume=await fileBase64(state.resume);
-    const response=await fetch('/api/match',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consentToGemini:$('geminiConsent').checked,resumeBase64:resume,jobTitle:$('jobTitle').value.trim(),jobUrl:$('jobUrl').value.trim(),jobDescription:$('jobDescription').value.trim()})});
+    const response=await fetch(`${LOCAL_AGENT_BASE}/api/match`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consentToGemini:$('geminiConsent').checked,resumeBase64:resume,jobTitle:$('jobTitle').value.trim(),jobUrl:$('jobUrl').value.trim(),jobDescription:$('jobDescription').value.trim()})});
     const payload=await response.json().catch(()=>({}));
     if(!response.ok) throw new Error(payload.error||'The analysis could not be completed. Check the Gemini key and try again.');
     showMatch(payload);
@@ -85,7 +86,7 @@ loadSaved();
 function showLocalStatus(message,error=false){const box=$('localStatus');box.textContent=message;box.classList.toggle('error-text',error);}
 function showLocalError(message){const box=$('localError');box.textContent=message;box.classList.remove('hidden');}
 function clearLocalError(){$('localError').textContent='';$('localError').classList.add('hidden');}
-async function localRequest(url,body){const response=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Local browser assistant could not complete that step.');return data;}
+async function localRequest(url,body){const response=await fetch(`${LOCAL_AGENT_BASE}${url}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Local browser assistant could not complete that step.');return data;}
 async function openLocalBrowser(){
   clearLocalError();const url=$('localJobUrl').value.trim()||$('jobUrl').value.trim();if(!url)return showLocalError('Add the employer application link first.');
   $('localJobUrl').value=url;$('openLocalBrowser').disabled=true;$('openLocalBrowser').textContent='Opening local browser…';
@@ -148,7 +149,7 @@ async function submitLocalApplication(){
   }catch(error){showLocalError(error.message);$('submitLocalForm').disabled=false;}
 }
 async function loadLocalStatus(){
-  try{const response=await fetch('/api/local/status');if(!response.ok)throw new Error();const data=await response.json();localApplication.autoSubmitAvailable=data.autoSubmitEnabled;localApplication.autoSubmitEnabled=data.autoSubmitEnabled;$('enableAutoSubmit').checked=data.autoSubmitEnabled;$('enableAutoSubmit').disabled=!data.autoSubmitEnabled;
+  try{const response=await fetch(`${LOCAL_AGENT_BASE}/api/local/status`);if(!response.ok)throw new Error();const data=await response.json();localApplication.autoSubmitAvailable=data.autoSubmitEnabled;localApplication.autoSubmitEnabled=data.autoSubmitEnabled;$('enableAutoSubmit').checked=data.autoSubmitEnabled;$('enableAutoSubmit').disabled=!data.autoSubmitEnabled;
     const allowed=data.allowedDomains.length?data.allowedDomains.join(', '):'none';showLocalStatus(`Local agent connected · approved domains: ${allowed} · auto-submit ${data.autoSubmitEnabled?'available for your per-application choice':'off in .env'} · minimum match ${data.minMatchScore}%. LinkedIn and Indeed remain blocked.`);
   }catch{showLocalStatus('Run the local agent with npm start to control a browser on this computer. The hosted Cloudflare page cannot control your local browser.');}
 }
