@@ -26,6 +26,7 @@
         <div class="panel profile-panel">
           <div class="upload-zone" id="dropZone"><div class="upload-icon">↑</div><div><strong>Drop your resume here</strong><p>PDF up to 15 MB. It is sent to Gemini only when you analyze a role.</p></div><label class="button button-secondary" for="resumeFile">Choose PDF</label><input id="resumeFile" type="file" accept="application/pdf,.pdf" hidden /></div>
           <div class="resume-line hidden" id="resumeLine"><span class="file-icon">PDF</span><div class="resume-info"><strong id="resumeName">Resume.pdf</strong><span id="resumeSize"></span></div><button class="text-button" id="removeResume">Remove</button></div>
+          <label class="privacy-consent"><input id="geminiConsent" type="checkbox" /><span>I understand that analysis sends my resume and job details to Gemini. On Google's free tier, submitted content may be used to improve Google products. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Review Gemini data terms ↗</a></span></label>
           <div class="profile-foot"><span class="shield">◇</span><span>No passwords are collected. This first version stores the resume in memory only and does not send it until you click Analyze.</span></div>
         </div>
       </section>
@@ -38,6 +39,18 @@
           <div class="divider-label"><span>OR ANALYZE A ROLE YOU FOUND</span></div>
           <div class="analyze-form"><label class="field"><span>Job title</span><input id="jobTitle" placeholder="e.g. Java Full Stack Engineer" /></label><label class="field"><span>Employer application URL</span><input id="jobUrl" type="url" placeholder="https://careers.company.com/..." /></label><label class="field full-field"><span>Paste the job description</span><textarea id="jobDescription" rows="5" placeholder="Paste the role requirements and responsibilities here..."></textarea></label><div class="analyze-actions"><p>Gemini will compare the posting with your resume and show matches, gaps, and questions to verify. It won’t invent experience or submit an application.</p><button class="button button-dark" id="analyzeJob">Analyze match <span>✳</span></button></div></div>
           <div class="error-box hidden" id="errorBox" role="alert"></div>
+        </div>
+      </section>
+
+      <section class="section-grid" id="apply-local">
+        <div class="section-heading"><div><p class="eyebrow">LOCAL APPLICATION ASSISTANT</p><h2>Prepare an application on your computer.</h2><p class="section-sub">You sign in in the separate browser. The assistant uses your resume to tailor the application, then fills supported employer forms.</p></div><span class="section-index">OPTIONAL</span></div>
+        <div class="panel local-panel">
+          <div class="local-alert"><span>◈</span><p><strong>Your credentials stay with you.</strong> The browser runs on this computer and keeps its own sign-in session. Automation is blocked for LinkedIn and Indeed; add only employer sites you have checked to your local allowlist.</p></div>
+          <label class="field"><span>Employer application link</span><input id="localJobUrl" type="url" placeholder="https://careers.company.com/apply/..." /></label>
+          <label class="field facts-field"><span>Facts you confirm for application answers</span><textarea id="verifiedFacts" rows="3" placeholder="For example: I can start immediately. My expected salary is ... I am authorized to work in ... (leave unknown answers blank)"></textarea></label>
+          <div class="local-actions"><button class="button button-secondary" id="openLocalBrowser">Open in local browser</button><button class="button button-secondary" id="inspectLocalForm" disabled>Inspect form</button><button class="button button-dark" id="prepareLocalApp" disabled>Prepare application with Gemini <span>✳</span></button></div>
+          <div class="local-status" id="localStatus" role="status">Local automation is available after running this app with <code>npm start</code>.</div>
+          <div class="local-results hidden" id="localResults"><div class="local-result-head"><strong id="localJobName">Application form</strong><span class="match-badge" id="localMatchScore"></span></div><p class="local-note" id="localDisclosure"></p><details class="tailored-preview"><summary>Review tailored resume and cover note</summary><pre id="tailoredResumePreview"></pre><p id="tailoredCoverPreview"></p></details><div class="answer-list" id="answerList"></div><div class="local-check"><label><input type="checkbox" id="enableAutoSubmit" /> Allow this application to be submitted automatically after required answers are confirmed</label><small>This works only when AUTO_SUBMIT=true and this employer domain is allowlisted in your local .env file.</small></div><div class="local-actions"><button class="button button-primary" id="fillLocalForm">Fill in the form</button><button class="button button-secondary" id="submitLocalForm" disabled>Submit this application</button></div><div class="error-box hidden" id="localError" role="alert"></div></div>
         </div>
       </section>
 
@@ -55,4 +68,3 @@
     <script src="/app.js" defer></script>
   </body>
 </html>
-
