@@ -26,7 +26,7 @@ Requires Node.js and Wrangler. Add a development-only Gemini key with `npx wrang
 npx wrangler dev
 ```
 
-Open the local URL Wrangler prints. The API uses `gemini-2.5-flash` through Google's `generateContent` REST endpoint.
+Open the local URL Wrangler prints. The API uses `gemini-3.8-flash` through Google's `generateContent` REST endpoint. Google currently lists Gemini 3.8 Flash as available on the free tier; limits can vary by account.
 
 ## Deploy to Cloudflare
 
