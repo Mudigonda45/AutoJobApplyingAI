@@ -5,7 +5,10 @@
 .wrangler/
 node_modules/
 dist/
+/user-data/
+/data/
+*.sqlite
+*.sqlite3
 *.pdf
 *.doc
 *.docx
-
