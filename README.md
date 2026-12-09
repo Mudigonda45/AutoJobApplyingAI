@@ -48,6 +48,8 @@ Open `http://127.0.0.1:4173`. Upload your resume, paste a job description and em
 
 The hosted Cloudflare page can serve the matching UI, but it cannot control the browser on your computer. Run the local Node agent for browser application support. The local agent binds only to `127.0.0.1`.
 
+The public GitHub Pages site is a static UI preview. To use Gemini matching and the local browser assistant from that page, run this Node agent on the same computer; the page sends API requests to `http://127.0.0.1:4173`. The same local agent serves the complete UI at `http://127.0.0.1:4173` without cross-origin requests.
+
 ## Data and privacy
 
 - Gemini receives the PDF and job details only when you request matching or application preparation. The UI requires a consent checkbox first. Google lists that free-tier content may be used to improve its products; the checkbox links to the current terms.
