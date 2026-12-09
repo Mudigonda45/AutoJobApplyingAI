@@ -13,7 +13,8 @@ export default {
       if (!env.GEMINI_API_KEY) return json({error:'The server is missing GEMINI_API_KEY. Add it as a Cloudflare secret.'}, 503);
       let input;
       try { input=await request.json(); } catch { return json({error:'Send a valid JSON request.'},400); }
-      const {resumeBase64,jobTitle='',jobUrl='',jobDescription=''}=input||{};
+      const {consentToGemini,resumeBase64,jobTitle='',jobUrl='',jobDescription=''}=input||{};
+      if(consentToGemini!==true) return json({error:'Confirm the Gemini data notice before sending your resume or job details.'},400);
       if(typeof resumeBase64!=='string'||!resumeBase64||typeof jobDescription!=='string'||!jobDescription.trim()) return json({error:'A PDF resume and job description are required.'},400);
       if(resumeBase64.length>Math.ceil(MAX_PDF_BYTES*4/3)+8) return json({error:'The PDF is larger than 15 MB.'},413);
       if(jobDescription.length>50000) return json({error:'The job description is too long. Please keep it under 50,000 characters.'},413);
@@ -35,4 +36,3 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
-
